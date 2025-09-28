@@ -24,6 +24,10 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
         commonMain.dependencies {
+            implementation(project(":domain"))
+            implementation(project(":repository:domain"))
+            implementation(project(":repository:application"))
+            implementation(project(":repository:infrastructure:inMemory"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)

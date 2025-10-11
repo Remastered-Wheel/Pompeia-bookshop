@@ -7,13 +7,49 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cucarell.bookshop.domain.Book
+import com.cucarell.bookshop.repository.application.BookService
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+@Composable
+fun BookList(bookList: MutableList<Book>, addNewBook: () -> Unit) {
+    Scaffold(
+        floatingActionButton = {
+            FloatingActionButton(onClick = addNewBook) {
+                Text("new book")
+            }
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .padding(innerPadding)
+        ) {
+            items(
+                items = bookList,
+                // TODO key = { book: Book -> book.isbn }
+            ) { book: Book ->
+                GetBookCard(book)
+            }
+        }
+    }
+}
+
+suspend fun refreshList(
+    bookService: BookService,
+    bookList: MutableList<Book>,
+) {
+    bookList.clear()
+    bookService
+        .getBooks()
+        .collect { book: Book -> bookList.add(book) }
+}
 
 @Composable
 fun GetBookCard(book: Book, modifier: Modifier = Modifier) {

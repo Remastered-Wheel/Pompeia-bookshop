@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -22,6 +23,7 @@ fun App() {
         val bookService: BookService = BookService(BookRepositoryInMemory())
         val bookList: MutableList<Book> = remember { mutableStateListOf() }
         val navController = rememberNavController()
+        val scope = rememberCoroutineScope()
 
         LaunchedEffect(Unit) {
             initBooks(bookService, bookList)
@@ -30,10 +32,10 @@ fun App() {
         NavHost(navController = navController, startDestination = BookListNav) {
             composable<BookListNav> {
                 BookList(
-                    bookList,
+                    bookList = bookList,
                     addNewBook = { navController.navigate(route = NewBookNav) })
             }
-            composable<NewBookNav> { NewBook(bookService, navController) }
+            composable<NewBookNav> { BookCreator(bookService, bookList, navController, scope) }
         }
     }
 }

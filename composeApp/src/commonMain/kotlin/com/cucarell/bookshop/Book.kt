@@ -19,11 +19,14 @@ import com.cucarell.bookshop.repository.application.BookService
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun BookList(bookList: MutableList<Book>, addNewBook: () -> Unit) {
+fun BookList(
+    bookList: MutableList<Book>,
+    addNewBook: () -> Unit
+) {
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = addNewBook) {
-                Text("new book")
+                Text("Nou llibre")
             }
         }
     ) { innerPadding ->
@@ -35,6 +38,7 @@ fun BookList(bookList: MutableList<Book>, addNewBook: () -> Unit) {
                 items = bookList,
                 // TODO key = { book: Book -> book.isbn }
             ) { book: Book ->
+                // TODO ListItem
                 GetBookCard(book)
             }
         }

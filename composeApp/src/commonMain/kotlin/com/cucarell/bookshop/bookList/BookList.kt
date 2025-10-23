@@ -1,4 +1,4 @@
-package com.cucarell.bookshop
+package com.cucarell.bookshop.bookList
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,11 +21,11 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
 fun BookList(
     bookList: MutableList<Book>,
-    addNewBook: () -> Unit
+    saveBook: () -> Unit
 ) {
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = addNewBook) {
+            FloatingActionButton(onClick = saveBook) {
                 Text("Nou llibre")
             }
         }

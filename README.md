@@ -1,5 +1,7 @@
 This is a Kotlin Multiplatform project targeting Android, Desktop (JVM).
 
+Inspired with: [CMP-Bookpedia](https://github.com/JahangirJadi/CMP-Bookpedia)
+
 * [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
   It contains several subfolders:
   - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.

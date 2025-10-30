@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
@@ -21,17 +22,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.cucarell.bookshop.domain.Book
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import com.cucarell.bookshop.domain.ISBN
 
 @Composable
 fun SaveBookScreenRoot(
@@ -68,41 +64,14 @@ fun SaveBookScreen(
             label = { Text("Títol") },
             modifier = Modifier.fillMaxWidth(),
         )
-        AuthorList(states.authors)
-        NewAuthor(states.authors)
-        EndButtons(states, onEvent)
-    }
-}
-
-@Composable
-private fun EndButtons(states: SaveBookStates, onEvent: (SaveBookEvent) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceAround
-
-    ) {
-        Button(
-            onClick = { onEvent(SaveBookEvent.Return) },
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
-        ) {
-            Text("Cancelar")
-        }
-        Button(
-            onClick = {
-                val book = Book(
-                    isbn = states.isbn.toString(),
-                    title = states.title.text.toString(),
-                    authors = states.authors,
-                )
-
-                onEvent(SaveBookEvent.SaveBook(book))
-                onEvent(SaveBookEvent.Return)
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = Color.Green)
-        ) {
-            Text("Afegir llibre")
-        }
+        AuthorList(authors = states.authors)
+        NewAuthor(authors = states.authors, author = states.author)
+        EndButtons(
+            isbn = states.isbn.toString(),
+            title = states.title.toString(),
+            authors = states.authors,
+            onEvent = onEvent
+        )
     }
 }
 
@@ -115,7 +84,6 @@ fun AuthorList(authors: MutableList<String>, modifier: Modifier = Modifier) {
             items(authors) { author ->
                 ListItem(
                     headlineContent = { Text(author) },
-
                     modifier = Modifier.fillParentMaxWidth(),
                     trailingContent = {
                         IconButton(onClick = { authors.remove(author) }) {
@@ -133,47 +101,59 @@ fun AuthorList(authors: MutableList<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun NewAuthor(authors: MutableList<String>, modifier: Modifier = Modifier) {
-    var author: String by remember { mutableStateOf("") }
-
+fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modifier: Modifier = Modifier) {
     Row(modifier = modifier) {
         TextField(
-            value = author,
-            onValueChange = { author = it },
+            state = author,
             label = { Text("Nou actor") },
             modifier = Modifier.weight(0.6f)
         )
         Button(
-            enabled = author.isNotBlank(),
+            enabled = author.text.isNotBlank(),
             onClick = {
-                authors.add(author)
-                author = ""
+                authors.add(author.text.toString())
+                author.clearText()
             },
             modifier = Modifier.weight(0.4f)
-            ) {
+        ) {
             Text("Afegir autor")
         }
     }
 
 }
 
-@Suppress("UnrememberedMutableState")
-@Preview
 @Composable
-fun SaveBookScreenWithElementsPreview() {
-    SaveBookScreen(
-        states = SaveBookStates(
-            isbn = TextFieldState("9788419202123"),
-            title = TextFieldState("La Vall dels andosins"),
-            authors = mutableStateListOf("Alan Ward", "Arnau"),
-        ),
-        {}
-    )
-}
+private fun EndButtons(
+    isbn: ISBN,
+    title: String,
+    authors: List<String>,
+    onEvent: (SaveBookEvent) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceAround
 
-@Suppress("UnrememberedMutableState")
-@Preview
-@Composable
-fun SaveBookScreenWithoutElementsPreview() {
-    SaveBookScreen(states = SaveBookStates(), {})
+    ) {
+        Button(
+            onClick = { onEvent(SaveBookEvent.Return) },
+            colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
+        ) {
+            Text("Cancelar")
+        }
+        Button(
+            onClick = {
+                val book = Book(
+                    isbn = isbn,
+                    title = title,
+                    authors = authors,
+                )
+
+                onEvent(SaveBookEvent.SaveBook(book))
+            },
+            colors = ButtonDefaults.buttonColors(containerColor = Color.Green)
+        ) {
+            Text("Afegir llibre")
+        }
+    }
 }

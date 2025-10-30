@@ -8,4 +8,5 @@ data class SaveBookStates(
     val isbn: TextFieldState = TextFieldState(),
     val title: TextFieldState = TextFieldState(),
     val authors: SnapshotStateList<String> = mutableStateListOf(),
+    val author: TextFieldState = TextFieldState(),
 )

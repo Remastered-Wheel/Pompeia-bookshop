@@ -1,5 +1,6 @@
 package com.cucarell.bookshop
 
+import com.cucarell.bookshop.di.modules
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

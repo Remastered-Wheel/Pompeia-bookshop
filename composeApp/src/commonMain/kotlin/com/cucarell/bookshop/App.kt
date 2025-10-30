@@ -18,6 +18,8 @@ import com.cucarell.bookshop.saveBook.SaveBookScreenRoot
 import com.cucarell.bookshop.saveBook.SaveBookViewModel
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 @Preview
@@ -39,11 +41,12 @@ fun App() {
                 )
             }
             composable<Route.SaveBook> {
+                val viewModel: SaveBookViewModel = koinViewModel(
+                    parameters = { parametersOf(navController::navigateUp) }
+                )
+
                 SaveBookScreenRoot(
-                    viewModel = SaveBookViewModel(
-                        bookService = bookService,
-                        returnFunction = navController::navigateUp
-                    ),
+                    viewModel = viewModel,
                 )
             }
         }

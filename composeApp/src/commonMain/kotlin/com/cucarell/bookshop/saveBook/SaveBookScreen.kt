@@ -22,20 +22,24 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.cucarell.bookshop.domain.Book
-import com.cucarell.bookshop.domain.ISBN
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun SaveBookScreenRoot(
     viewModel: SaveBookViewModel,
+    onReturnClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    viewModel.onReturnClick = onReturnClick
+
     SaveBookScreen(
-        states = viewModel.state,
+        states = viewModel.states,
         onEvent = viewModel::onEvent,
         modifier = modifier,
     )
@@ -67,12 +71,36 @@ fun SaveBookScreen(
         AuthorList(authors = states.authors)
         NewAuthor(authors = states.authors, author = states.author)
         EndButtons(
-            isbn = states.isbn.toString(),
-            title = states.title.toString(),
-            authors = states.authors,
-            onEvent = onEvent
+            states = states,
+            onEvent = onEvent,
         )
     }
+}
+
+@Preview
+@Composable
+fun SaveBookEmptyPreview() = MaterialTheme {
+    SaveBookScreen(
+        states = SaveBookStates(),
+        onEvent = {},
+    )
+}
+
+@Suppress("UnrememberedMutableState")
+@Preview
+@Composable
+fun SaveBookPreview() = MaterialTheme {
+    val states = SaveBookStates(
+        isbn = TextFieldState("9788418928710"),
+        title = TextFieldState("Hàbits atòmics"),
+        authors = mutableStateListOf("James Clear"),
+        author = TextFieldState("ups")
+    )
+
+    SaveBookScreen(
+        states = states,
+        onEvent = {},
+    )
 }
 
 @Composable
@@ -105,7 +133,7 @@ fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modifier: Mo
     Row(modifier = modifier) {
         TextField(
             state = author,
-            label = { Text("Nou actor") },
+            label = { Text("Nou autor") },
             modifier = Modifier.weight(0.6f)
         )
         Button(
@@ -124,10 +152,8 @@ fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modifier: Mo
 
 @Composable
 private fun EndButtons(
-    isbn: ISBN,
-    title: String,
-    authors: List<String>,
-    onEvent: (SaveBookEvent) -> Unit
+    states: SaveBookStates,
+    onEvent: (SaveBookEvent) -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -136,7 +162,7 @@ private fun EndButtons(
 
     ) {
         Button(
-            onClick = { onEvent(SaveBookEvent.Return) },
+            onClick = { onEvent(SaveBookEvent.OnReturnClick) },
             colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
         ) {
             Text("Cancelar")
@@ -144,12 +170,12 @@ private fun EndButtons(
         Button(
             onClick = {
                 val book = Book(
-                    isbn = isbn,
-                    title = title,
-                    authors = authors,
+                    isbn = states.isbn.text.toString(),
+                    title = states.title.text.toString(),
+                    authors = states.authors.toList(),
                 )
 
-                onEvent(SaveBookEvent.SaveBook(book))
+                onEvent(SaveBookEvent.OnSaveBookClick(book))
             },
             colors = ButtonDefaults.buttonColors(containerColor = Color.Green)
         ) {

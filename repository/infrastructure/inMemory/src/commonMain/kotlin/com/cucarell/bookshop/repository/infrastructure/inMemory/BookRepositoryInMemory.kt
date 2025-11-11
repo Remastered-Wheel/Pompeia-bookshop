@@ -12,7 +12,7 @@ class BookRepositoryInMemory : BookRepository {
         books.add(book)
     }
 
-    override fun getBooks(): Flow<Book> = flow {
-        books.forEach { book: Book -> emit(book) }
+    override fun getBooks(): Flow<List<Book>> = flow {
+        emit(books)
     }
 }

@@ -1,36 +1,31 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
 
     alias(libs.plugins.androidx.room)
     alias(libs.plugins.ksp)
 }
 
-android {
-    namespace = "com.cucarell.bookshop.repository.infrastructure.room"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-}
-
 kotlin {
-    androidTarget {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
-        }
+    androidLibrary {
+        namespace = "com.cucarell.bookshop.repository.infrastructure.room"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
     }
     jvm()
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":domain"))
             implementation(project(":repository:domain"))
             implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.sqlite.bundled)
             implementation(libs.kotlinx.coroutines)
+            implementation(libs.koin.core)
         }
 
-        // Optional when using Room SQLite Wrapper
         androidMain.dependencies {
+            implementation(libs.androidx.room.runtime)
             implementation(libs.androidx.room.sqlite.wrapper)
+            implementation(libs.androidx.sqlite.bundled)
         }
 
         room {
@@ -40,5 +35,6 @@ kotlin {
 }
 
 dependencies {
-    ksp(libs.androidx.room.compiler)
+    add("kspAndroid", libs.androidx.room.compiler)
+    add("kspJvm", libs.androidx.room.compiler)
 }

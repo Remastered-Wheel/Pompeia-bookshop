@@ -24,14 +24,13 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
 
-            implementation(libs.koin.android)
-            implementation(libs.koin.androidx.compose)
+            implementation(libs.bundles.koin.android)
         }
         commonMain.dependencies {
             implementation(project(":domain"))
             implementation(project(":repository:domain"))
             implementation(project(":repository:application"))
-            implementation(project(":repository:infrastructure:inMemory"))
+            implementation(project(":repository:infrastructure:room"))
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
@@ -45,10 +44,7 @@ kotlin {
             implementation(libs.androidx.navigation)
             implementation(libs.serialization.json)
 
-            implementation(project.dependencies.platform(libs.koin.bom))
-            implementation(libs.koin.core)
-            implementation(libs.koin.compose)
-            implementation(libs.koin.compose.viewmodel)
+            implementation(libs.bundles.koin)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -8,5 +8,5 @@ class BookService(
     private val bookRepository: BookRepository,
 ) {
     suspend fun saveBook(book: Book): Unit = bookRepository.saveBook(book)
-    fun getBooks(): Flow<Book> = bookRepository.getBooks()
+    fun getBooks(): Flow<List<Book>> = bookRepository.getBooks()
 }

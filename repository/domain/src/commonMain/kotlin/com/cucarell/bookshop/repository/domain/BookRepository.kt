@@ -5,5 +5,5 @@ import kotlinx.coroutines.flow.Flow
 
 interface BookRepository {
     suspend fun saveBook(book: Book): Unit
-    fun getBooks(): Flow<Book>
+    fun getBooks(): Flow<List<Book>>
 }

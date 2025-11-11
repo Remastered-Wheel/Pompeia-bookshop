@@ -4,45 +4,52 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cucarell.bookshop.domain.Book
 import com.cucarell.bookshop.repository.application.BookService
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 
 class BookListViewModel(
     private val bookService: BookService,
 ) : ViewModel() {
     var onSaveBookClick: () -> Unit = {}
+    private var observeBooksJob: Job? = null
     private val _state: MutableStateFlow<BookListState> = MutableStateFlow(BookListState())
-    val state: StateFlow<BookListState> = _state
-        .onStart { fetchBooks() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), _state.value)
+    val state: StateFlow<BookListState> = _state.asStateFlow()
+
+    init {
+        fetchBooks()
+    }
 
     fun onEvent(event: BookListEvent) = when (event) {
-        BookListEvent.OnSaveBookClick -> saveBookEvent()
+        BookListEvent.OnSaveBookClick -> onSaveBookClick()
     }
 
     private fun fetchBooks() {
-        if (state.value.isInitialized) return
+        _state.update { it.copy(isLoading = true) }
+        observeBooksJob?.cancel()
 
-        viewModelScope.launch {
-            val list: List<Book> = bookService.getBooks().toList()
-            _state.update {
-                it.copy(
-                    isInitialized = true,
-                    books = list,
-                )
+        observeBooksJob = bookService.getBooks()
+            .catch { error ->
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        error = error.message ?: "An unknown error occurred while fetching books.",
+                    )
+                }
             }
-        }
-    }
-
-    // TODO remove (?)
-    private fun saveBookEvent() {
-        onSaveBookClick()
-        _state.update { it.copy(isInitialized = false) }
+            .onEach { books: List<Book> ->
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        books = books,
+                    )
+                }
+            }
+            .launchIn(viewModelScope)
     }
 }

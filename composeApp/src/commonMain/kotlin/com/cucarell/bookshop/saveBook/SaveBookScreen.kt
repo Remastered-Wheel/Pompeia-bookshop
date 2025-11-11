@@ -46,7 +46,7 @@ fun SaveBookScreenRoot(
 }
 
 @Composable
-fun SaveBookScreen(
+private fun SaveBookScreen(
     states: SaveBookStates,
     onEvent: (SaveBookEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -79,7 +79,7 @@ fun SaveBookScreen(
 
 @Preview
 @Composable
-fun SaveBookEmptyPreview() = MaterialTheme {
+private fun SaveBookEmptyPreview() = MaterialTheme {
     SaveBookScreen(
         states = SaveBookStates(),
         onEvent = {},
@@ -89,7 +89,7 @@ fun SaveBookEmptyPreview() = MaterialTheme {
 @Suppress("UnrememberedMutableState")
 @Preview
 @Composable
-fun SaveBookPreview() = MaterialTheme {
+private fun SaveBookPreview() = MaterialTheme {
     val states = SaveBookStates(
         isbn = TextFieldState("9788418928710"),
         title = TextFieldState("Hàbits atòmics"),
@@ -104,7 +104,7 @@ fun SaveBookPreview() = MaterialTheme {
 }
 
 @Composable
-fun AuthorList(authors: MutableList<String>, modifier: Modifier = Modifier) {
+private fun AuthorList(authors: MutableList<String>, modifier: Modifier = Modifier) {
     if (authors.isEmpty()) {
         Text("No s'ha afegit cap autor.")
     } else {
@@ -129,7 +129,7 @@ fun AuthorList(authors: MutableList<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modifier: Modifier = Modifier) {
+private fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modifier: Modifier = Modifier) {
     Row(modifier = modifier) {
         TextField(
             state = author,

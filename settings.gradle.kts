@@ -38,4 +38,5 @@ include(
     ":repository:domain",
     ":repository:application",
     ":repository:infrastructure:inMemory",
+    ":repository:infrastructure:room",
 )

@@ -1,7 +1,10 @@
 package com.cucarell.bookshop.di
 
+import co.touchlab.kermit.Logger
+import co.touchlab.kermit.LoggerConfig
+import co.touchlab.kermit.StaticConfig
 import com.cucarell.bookshop.bookList.BookListViewModel
-import com.cucarell.bookshop.repository.application.BookService
+import com.cucarell.bookshop.repository.application.di.repositoryApplicationModule
 import com.cucarell.bookshop.repository.infrastructure.room.di.repositoryRoomModule
 import com.cucarell.bookshop.saveBook.SaveBookViewModel
 import org.koin.core.module.dsl.singleOf
@@ -10,9 +13,12 @@ import org.koin.dsl.module
 
 val modules = module {
     includes(
+        repositoryApplicationModule,
         repositoryRoomModule,
     )
-    singleOf(::BookService)
+    factory { (tag: String) -> Logger.withTag(tag) }
+    singleOf<LoggerConfig>(::StaticConfig)
+
     viewModelOf(::SaveBookViewModel)
     viewModelOf(::BookListViewModel)
 }

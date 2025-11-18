@@ -45,6 +45,7 @@ kotlin {
             implementation(libs.serialization.json)
 
             implementation(libs.bundles.koin)
+            implementation(libs.bundles.kermit)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

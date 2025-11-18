@@ -8,7 +8,11 @@ kotlin {
         commonMain.dependencies {
             api(project(":repository:domain"))
             implementation(libs.kotlinx.coroutines)
-            implementation(libs.kermit)
+            implementation(libs.bundles.koin)
+            implementation(libs.bundles.kermit)
+        }
+        commonTest.dependencies {
+            implementation(libs.bundles.kermit)
         }
     }
 }

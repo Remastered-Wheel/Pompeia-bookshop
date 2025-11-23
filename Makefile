@@ -22,7 +22,7 @@ gradle:
 	./gradlew wrapper --gradle-version latest
 
 runAndroid:
-	./gradlew :composeApp:assembleDebug
+	./gradlew :composeApp:installDebug
 
 runDesktop:
 	./gradlew :composeApp:run

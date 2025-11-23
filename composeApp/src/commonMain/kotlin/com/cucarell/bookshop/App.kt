@@ -12,8 +12,8 @@ import androidx.navigation.compose.rememberNavController
 import co.touchlab.kermit.Logger
 import com.cucarell.bookshop.bookList.BookListViewModel
 import com.cucarell.bookshop.bookList.presentation.BookListStateHolder
-import com.cucarell.bookshop.saveBook.SaveBookScreenRoot
 import com.cucarell.bookshop.saveBook.SaveBookViewModel
+import com.cucarell.bookshop.saveBook.presentation.SaveBookStateHolder
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -50,7 +50,7 @@ private fun BookListSetup(onSaveBookClick: () -> Unit) {
 private fun SaveBookSetup(onReturnClick: () -> Unit) {
     val viewModel: SaveBookViewModel = koinViewModel()
 
-    SaveBookScreenRoot(
+    SaveBookStateHolder(
         viewModel = viewModel,
         onReturnClick = onReturnClick,
     )

@@ -1,4 +1,4 @@
-package com.cucarell.bookshop.bookList.presentation
+package com.cucarell.bookshop.utils.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

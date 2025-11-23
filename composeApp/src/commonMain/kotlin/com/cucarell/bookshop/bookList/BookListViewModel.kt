@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 
 class BookListViewModel(
     private val bookService: BookService,
-    private val log: Logger = Logger.withTag("BookList"),
+    private val log: Logger,
 ) : ViewModel() {
     private var observeBooksJob: Job? = null
     private val _state: MutableStateFlow<BookListState> = MutableStateFlow(BookListState())
@@ -38,7 +38,6 @@ class BookListViewModel(
 
         observeBooksJob = bookService.getBooks()
             .catch { error ->
-                log.e(error) { "Error fetching books" }
                 _state.update {
                     it.copy(
                         isLoading = false,

@@ -1,4 +1,4 @@
-package com.cucarell.bookshop.saveBook
+package com.cucarell.bookshop.saveBook.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,26 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.cucarell.bookshop.domain.Book
+import com.cucarell.bookshop.saveBook.event.SaveBookEvent
+import com.cucarell.bookshop.saveBook.state.SaveBookHolderState
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun SaveBookScreenRoot(
-    viewModel: SaveBookViewModel,
-    onReturnClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    viewModel.onReturnClick = onReturnClick
-
-    SaveBookScreen(
-        states = viewModel.states,
-        onEvent = viewModel::onEvent,
-        modifier = modifier,
-    )
-}
-
-@Composable
-private fun SaveBookScreen(
-    states: SaveBookStates,
+fun SaveBookScreen(
+    state: SaveBookHolderState,
     onEvent: (SaveBookEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -57,31 +44,37 @@ private fun SaveBookScreen(
             .padding(42.dp)
     ) {
         TextField(
-            state = states.isbn,
+            state = state.isbn,
             lineLimits = TextFieldLineLimits.SingleLine,
             label = { Text("ISBN") },
             modifier = Modifier.fillMaxWidth(),
         )
         OutlinedTextField(
-            state = states.title,
+            state = state.title,
             lineLimits = TextFieldLineLimits.SingleLine,
             label = { Text("Títol") },
             modifier = Modifier.fillMaxWidth(),
         )
-        AuthorList(authors = states.authors)
-        NewAuthor(authors = states.authors, author = states.author)
+        AuthorList(authors = state.authors)
+        NewAuthor(authors = state.authors, author = state.author)
         EndButtons(
-            states = states,
+            states = state,
             onEvent = onEvent,
         )
     }
 }
 
+@Suppress("UnrememberedMutableState")
 @Preview
 @Composable
 private fun SaveBookEmptyPreview() = MaterialTheme {
     SaveBookScreen(
-        states = SaveBookStates(),
+        state = SaveBookHolderState(
+            isbn = TextFieldState(""),
+            title = TextFieldState(""),
+            authors = mutableStateListOf(),
+            author = TextFieldState("")
+        ),
         onEvent = {},
     )
 }
@@ -90,7 +83,7 @@ private fun SaveBookEmptyPreview() = MaterialTheme {
 @Preview
 @Composable
 private fun SaveBookPreview() = MaterialTheme {
-    val states = SaveBookStates(
+    val states = SaveBookHolderState(
         isbn = TextFieldState("9788418928710"),
         title = TextFieldState("Hàbits atòmics"),
         authors = mutableStateListOf("James Clear"),
@@ -98,7 +91,7 @@ private fun SaveBookPreview() = MaterialTheme {
     )
 
     SaveBookScreen(
-        states = states,
+        state = states,
         onEvent = {},
     )
 }
@@ -152,7 +145,7 @@ private fun NewAuthor(authors: MutableList<String>, author: TextFieldState, modi
 
 @Composable
 private fun EndButtons(
-    states: SaveBookStates,
+    states: SaveBookHolderState,
     onEvent: (SaveBookEvent) -> Unit,
 ) {
     Row(

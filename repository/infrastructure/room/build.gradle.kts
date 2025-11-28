@@ -16,15 +16,13 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":domain"))
             implementation(project(":repository:domain"))
-            implementation(libs.androidx.room.runtime)
-            implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.bundles.room.common)
             implementation(libs.kotlinx.coroutines)
             implementation(libs.koin.core)
         }
 
         androidMain.dependencies {
-            implementation(libs.androidx.room.runtime)
-            implementation(libs.androidx.room.sqlite.wrapper)
+            implementation(libs.bundles.room.android)
             implementation(libs.androidx.sqlite.bundled)
         }
 

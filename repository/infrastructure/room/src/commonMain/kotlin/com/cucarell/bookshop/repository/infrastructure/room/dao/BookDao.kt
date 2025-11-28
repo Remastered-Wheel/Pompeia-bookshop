@@ -30,8 +30,8 @@ interface BookDao {
 
     @Query("""
         SELECT books.*, a.* FROM books
-        INNER JOIN book_author_cross_ref ref ON books.isbn = ref.bookIsbn
-        INNER JOIN authors a ON ref.authorId = a.id
+        LEFT JOIN book_author_cross_ref ref ON books.isbn = ref.bookIsbn
+        LEFT JOIN authors a ON ref.authorId = a.id
     """)
     fun getBookWithAuthors(): Flow<Map<BookEntity, List<AuthorEntity>>>
 }

@@ -19,4 +19,10 @@ fun Book.toBookEntity(): BookEntity =
         title = title,
     )
 
-fun String.toAuthorEntity(): AuthorEntity = AuthorEntity(name = this)
+fun String.toAuthorEntity(): AuthorEntity =
+    AuthorEntity(
+        name = this.trim(),
+        searchableName = this.trim().normalizeForSearch()
+    )
+
+expect fun String.normalizeForSearch(): String

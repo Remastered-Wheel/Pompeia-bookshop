@@ -17,6 +17,7 @@ class BookService(
 ) {
     suspend fun saveBook(book: Book): Unit = saveBookLog(book, bookRepository::saveBook)
     fun getBooks(): Flow<List<Book>> = getBooksLog(bookRepository::getBooks)
+    suspend fun getAuthorsName(query: String): List<String> = bookRepository.getAuthorsName(query)
 
     // TODO wrapper for log
     private suspend inline fun saveBookLog(book: Book, function: suspend (book: Book) -> Unit) {

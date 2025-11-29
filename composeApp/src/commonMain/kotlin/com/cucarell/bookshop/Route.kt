@@ -4,8 +4,11 @@ import kotlinx.serialization.Serializable
 
 sealed interface Route {
     @Serializable
-    object BookList
+    object BookList : Route
 
     @Serializable
-    object SaveBook
+    object SaveBook : Route
+
+    @Serializable
+    object SaveBookAuthor : Route
 }

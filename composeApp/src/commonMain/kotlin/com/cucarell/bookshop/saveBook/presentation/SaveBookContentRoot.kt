@@ -1,19 +1,22 @@
 package com.cucarell.bookshop.saveBook.presentation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
-import com.cucarell.bookshop.utils.presentation.ErrorScreen
-import com.cucarell.bookshop.utils.presentation.IsLoadingScreen
 import com.cucarell.bookshop.saveBook.event.SaveBookEvent
-import com.cucarell.bookshop.saveBook.state.SaveBookState
+import com.cucarell.bookshop.saveBook.state.SaveBookHolderState
+import com.cucarell.bookshop.saveBook.state.SaveBookViewModelState
+import com.cucarell.bookshop.utils.presentation.ErrorScreen
+import com.cucarell.bookshop.utils.presentation.IsSavingScreen
 
 @Composable
 fun SaveBookContentRoot(
-    state: SaveBookState,
+    viewModelState: State<SaveBookViewModelState>,
+    holderState: SaveBookHolderState,
     onEvent: (SaveBookEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val error = state.viewModel.value.error
+    val error = viewModelState.value.error
 
     when {
         error != null -> ErrorScreen(
@@ -22,9 +25,11 @@ fun SaveBookContentRoot(
             onDismissClick = { onEvent(SaveBookEvent.OnDismissError) },
         )
 
-        state.viewModel.value.isSaving -> IsLoadingScreen(modifier = modifier)
+        viewModelState.value.isSaving -> IsSavingScreen(modifier = modifier)
+
         else -> SaveBookScreen(
-            state = state.holder,
+            state = holderState,
+            authors = viewModelState.value.authors,
             onEvent = onEvent,
             modifier = modifier,
         )

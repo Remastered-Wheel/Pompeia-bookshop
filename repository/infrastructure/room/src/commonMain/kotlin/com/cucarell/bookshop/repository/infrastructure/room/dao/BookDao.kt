@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BookDao {
-    @Upsert
-    suspend fun upsertBook(book: BookEntity)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertBook(book: BookEntity)
 
     // If the author exists, ignore it and continue with the same ID
     @Insert(onConflict = OnConflictStrategy.IGNORE)
@@ -33,5 +33,9 @@ interface BookDao {
         LEFT JOIN book_author_cross_ref ref ON books.isbn = ref.bookIsbn
         LEFT JOIN authors a ON ref.authorId = a.id
     """)
+    // TODO PagingSource
     fun getBookWithAuthors(): Flow<Map<BookEntity, List<AuthorEntity>>>
+
+    @Query("SELECT DISTINCT name FROM authors WHERE searchableName LIKE '%' || :query || '%'")
+    suspend fun getAuthorsName(query: String): List<String> // TODO PagingSource<Int, String>
 }

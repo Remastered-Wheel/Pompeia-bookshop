@@ -17,28 +17,40 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun IsLoadingScreen(modifier: Modifier = Modifier) {
+fun IsLoadingScreen(modifier: Modifier = Modifier) =
+    IsWaitingScreen("Loading...", modifier = modifier)
+
+@Composable
+fun IsSavingScreen(modifier: Modifier = Modifier) =
+    IsWaitingScreen("Saving...", modifier = modifier)
+
+@Composable
+fun IsWaitingScreen(text: String, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-        ,
+            .background(MaterialTheme.colorScheme.background),
     ) {
-        CircularProgressIndicator( Modifier .size(48.dp) )
+        CircularProgressIndicator(Modifier.size(48.dp))
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Loading...",
+            text = text,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
     }
 }
 
-
 @Preview
 @Composable
 private fun IsLoadingScreenPreview() = MaterialTheme {
     IsLoadingScreen()
+}
+
+@Preview
+@Composable
+private fun IsSavingScreenPreview() = MaterialTheme {
+    IsSavingScreen()
 }
